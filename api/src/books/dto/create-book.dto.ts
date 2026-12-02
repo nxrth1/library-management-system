@@ -1,14 +1,40 @@
-import { IsString, IsInt, IsOptional, Min } from "class-validator";
- 
+import { Type } from 'class-transformer';
+import {
+  IsInt,
+  IsOptional,
+  IsString,
+  Min,
+  MinLength,
+} from 'class-validator';
+
 export class CreateBookDto {
-  @IsString() title: string;
-  @IsString() author: string;
-  @IsString() isbn: string;
-  @IsString() description: string,
-  @IsOptional() @IsString() coverImage?: string;
-  @IsInt() @Min(1) totalCopies: number;
-  @IsInt() genreId: number;
+  @IsString()
+  @MinLength(1)
+  title: string;
+
+  @IsString()
+  @MinLength(1)
+  author: string;
+
+  @IsString()
+  @MinLength(1)
+  isbn: string;
+
+  @IsString()
+  @MinLength(1)
+  description: string;
+
+  @IsOptional()
+  @IsString()
+  coverImage?: string;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  totalCopies: number;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  genreId: number;
 }
- 
-// main.ts - enable it once, globally
-app.useGlobalPipes(new ValidationPipe({ whitelist: true }));

@@ -14,7 +14,7 @@ import { UpdateGenreDto } from './dto/update-genre.dto';
 
 @Controller('genres')
 export class GenresController {
-  constructor(private genresService: GenresService) {}
+  constructor(private readonly genresService: GenresService) {}
 
   @Post()
   create(@Body() dto: CreateGenreDto) {

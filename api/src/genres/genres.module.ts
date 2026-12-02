@@ -1,11 +1,9 @@
 import { Module } from '@nestjs/common';
-import { AppController, GenreService } from './genres.service';
-import { AppService } from './genres.service';
 import { GenresController } from './genres.controller';
+import { GenresService } from './genres.service';
 
 @Module({
-  imports: [],
   controllers: [GenresController],
-  providers: [GenreService],
+  providers: [GenresService],
 })
 export class GenresModule {}

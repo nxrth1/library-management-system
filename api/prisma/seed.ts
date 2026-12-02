@@ -92,19 +92,13 @@ async function main(): Promise<void> {
       });
     }
   }
-}
-
-async function main (){
-  const passwordHash = await bcrypt.hash("Librarian123!", 10);
-
+  const password = await bcrypt.hash('Librarian123!', 10);
   await prisma.user.upsert({
-    where: { email: "librarian@library.com" },
-    update: {
-      role: Role.LIBRARIAN,
-    },
+    where: { email: 'librarian@library.com' },
+    update: { role: Role.LIBRARIAN },
     create: {
-      email: "librarian@library.com",
-      password: passwordHash, // <-- Change to 'passwordHash' if your User model uses 'passwordHash'
+      email: 'librarian@library.com',
+      password,
       role: Role.LIBRARIAN,
     },
   });

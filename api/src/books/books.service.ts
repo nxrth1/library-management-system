@@ -19,14 +19,19 @@ export class BooksService {
     page?: string,
     limit?: string,
   ) {
-    const pageNum = Math.max(Number(page) || 1, 1);
-    const limitNum = Math.min(Math.max(Number(limit) || 10, 1), 100);
+    const pageNum = this.parsePositiveInteger(page, 1, 'page');
+    const limitNum = Math.min(
+      this.parsePositiveInteger(limit, 10, 'limit'),
+      100,
+    );
 
     const where: Prisma.BookWhereInput = {};
 
     if (genreId) {
       const id = Number(genreId);
-      if (Number.isNaN(id)) throw new BadRequestException('genreId must be a number');
+      if (!Number.isSafeInteger(id) || id < 1) {
+        throw new BadRequestException('genreId must be a positive integer');
+      }
       where.genreId = id;
     }
 
@@ -72,6 +77,7 @@ export class BooksService {
     try {
       return await this.prisma.book.create({
         data: { ...dto, availableCopies: dto.totalCopies },
+        include: { genre: true },
       });
     } catch (e) {
       this.handleError(e);
@@ -81,7 +87,11 @@ export class BooksService {
   async update(id: number, dto: UpdateBookDto) {
     await this.findOne(id);
     try {
-      return await this.prisma.book.update({ where: { id }, data: dto });
+      return await this.prisma.book.update({
+        where: { id },
+        data: dto,
+        include: { genre: true },
+      });
     } catch (e) {
       this.handleError(e);
     }
@@ -98,5 +108,18 @@ export class BooksService {
       if (e.code === 'P2003') throw new BadRequestException('genreId does not exist');
     }
     throw e;
+  }
+
+  private parsePositiveInteger(
+    value: string | undefined,
+    fallback: number,
+    name: string,
+  ): number {
+    if (value === undefined) return fallback;
+    const parsed = Number(value);
+    if (!Number.isSafeInteger(parsed) || parsed < 1) {
+      throw new BadRequestException(`${name} must be a positive integer`);
+    }
+    return parsed;
   }
 }

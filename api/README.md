@@ -32,6 +32,21 @@
 $ npm install
 ```
 
+## Library API configuration
+
+Set `DATABASE_URL` to the PostgreSQL connection string used by Prisma and
+`JWT_SECRET` to a long, random secret before starting the API. Apply the Prisma
+migrations and seed catalog data with the repository's root scripts:
+
+```bash
+npm run prisma:migrate
+npm run prisma:seed
+```
+
+The API listens on port `3000` by default. Start the catalog UI from `client/`
+with `npm install` and `npm run dev`; its `VITE_API_URL` setting should point
+to the API origin.
+
 ## Compile and run the project
 
 ```bash

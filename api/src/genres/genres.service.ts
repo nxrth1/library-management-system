@@ -1,19 +1,25 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateGenreDto } from './dto/create-genre.dto';
-import { UpdateGeenreDto } from './dto/update-genre.dto';
+import { UpdateGenreDto } from './dto/update-genre.dto';
 
 @Injectable()
-export class GenreService {
+export class GenresService {
   constructor(private prisma: PrismaService) {}
+
   async create(dto: CreateGenreDto) {
     try {
       return await this.prisma.genre.create({ data: dto });
-    } catch (e) {
-      this.handleError(e);
+    } catch (error) {
+      this.handleError(error);
     }
   }
- 
+
   findAll() {
     return this.prisma.genre.findMany({ orderBy: { name: 'asc' } });
   }
@@ -28,11 +34,11 @@ export class GenreService {
   }
 
   async update(id: number, dto: UpdateGenreDto) {
-    await this.findOne(id); // throws 404 if it does not exist
+    await this.findOne(id);
     try {
       return await this.prisma.genre.update({ where: { id }, data: dto });
-    } catch (e) {
-      this.handleError(e);
+    } catch (error) {
+      this.handleError(error);
     }
   }
 
@@ -40,20 +46,20 @@ export class GenreService {
     await this.findOne(id);
     try {
       return await this.prisma.genre.delete({ where: { id } });
-    } catch (e) {
-      this.handleError(e);
+    } catch (error) {
+      this.handleError(error);
     }
   }
 
-  private handleError(e: unknown): never {
-    if (e instanceof Prisma.PrismaClientKnownRequestError) {
-      if (e.code === 'P2002') {
+  private handleError(error: unknown): never {
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      if (error.code === 'P2002') {
         throw new ConflictException('A genre with that name or slug exists');
       }
-      if (e.code === 'P2003') {
+      if (error.code === 'P2003') {
         throw new ConflictException('Genre still has books; delete them first');
       }
     }
-    throw e;
+    throw error;
   }
 }
