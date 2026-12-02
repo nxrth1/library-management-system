@@ -55,7 +55,7 @@ export default function SpaceBookingPage() {
         {error && <p className="form-error" role="alert">{error}</p>}
         {success && <p className="form-success" role="status">{success}</p>}
         <label htmlFor="booking-space">Space</label>
-        <select id="booking-space" value={space} onChange={(event) => setSpace(event.target.value)} required>
+        <select id="booking-space" name="space" value={space} onChange={(event) => setSpace(event.target.value)} required>
           <option value="">Select a space</option>
           <option value="quiet-room">Quiet Reading Room</option>
           <option value="study-room-a">Study Room A</option>
@@ -63,15 +63,14 @@ export default function SpaceBookingPage() {
           <option value="collaboration-space">Collaboration Space</option>
         </select>
         <label htmlFor="booking-date">Date</label>
-        <input id="booking-date" type="date" value={date} onChange={(event) => setDate(event.target.value)} required />
+        <input id="booking-date" name="date" type="date" value={date} onChange={(event) => setDate(event.target.value)} required />
         <div className="booking-time-row">
           <div>
             <label htmlFor="booking-start">Start time</label>
-            <input id="booking-start" type="time" value={startTime} onChange={(event) => setStartTime(event.target.value)} required />
+            <input id="booking-start" name="startTime" type="time" value={startTime} onChange={(event) => setStartTime(event.target.value)} required />
           </div>
           <div>
             <label htmlFor="booking-end">End time</label>
-            <input id="booking-end" type="time" value={endTime} onChange={(event) => setEndTime(event.target.value)} required />
           </div>
         </div>
         <button type="submit" disabled={loading}>{loading ? 'Submitting...' : 'Submit booking'}</button>

@@ -24,7 +24,7 @@ export default function RegisterPage() {
       if (!response.ok) {
         throw new Error(data.message || 'Registration failed');
       }
-      const token = data.access_token || data.token;
+      const token = data.access_token || data.token || data.jwt;
       if (!token) throw new Error('The API did not return a registration token.');
       localStorage.setItem('token', token);
       localStorage.setItem('access_token', token);
@@ -43,9 +43,9 @@ export default function RegisterPage() {
         <h1>Create account</h1>
         {error && <p className="form-error" role="alert">{error}</p>}
         <label htmlFor="register-email">Email</label>
-        <input id="register-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+        <input id="register-email" name="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
         <label htmlFor="register-password">Password</label>
-        <input id="register-password" type="password" minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required />
+        <input id="register-password" name="password" type="password" minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required />
         <button type="submit" disabled={loading}>{loading ? 'Creating account...' : 'Register'}</button>
         <p>Already have an account? <Link to="/login">Login</Link></p>
       </form>

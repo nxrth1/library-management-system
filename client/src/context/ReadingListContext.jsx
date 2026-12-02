@@ -9,7 +9,13 @@ export function readingListReducer(state, action) {
         ? state
         : [...state, action.payload];
     case 'REMOVE_BOOK':
-      return state.filter((book) => book.id !== action.payload);
+      return state.filter(
+        (book) =>
+          book.id !==
+          (typeof action.payload === 'object'
+            ? action.payload.id
+            : action.payload),
+      );
     case 'CLEAR_LIST':
       return [];
     default:

@@ -25,7 +25,7 @@ export default function LoginPage() {
       if (!response.ok) {
         throw new Error(data.message || 'Login failed');
       }
-      const token = data.access_token || data.token;
+      const token = data.access_token || data.token || data.jwt;
       if (!token) throw new Error('The API did not return a login token.');
       localStorage.setItem('token', token);
       localStorage.setItem('access_token', token);
@@ -44,9 +44,9 @@ export default function LoginPage() {
         <h1>Login</h1>
         {error && <p className="form-error" role="alert">{error}</p>}
         <label htmlFor="login-email">Email</label>
-        <input id="login-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+        <input id="login-email" name="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
         <label htmlFor="login-password">Password</label>
-        <input id="login-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+        <input id="login-password" name="password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
         <button type="submit" disabled={loading}>{loading ? 'Logging in...' : 'Login'}</button>
         <p>New here? <Link to="/register">Create an account</Link></p>
       </form>
